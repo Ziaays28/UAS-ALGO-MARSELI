@@ -1,0 +1,146 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+const int MAX = 100;
+
+// Array multi dimensi
+string students[MAX][7];
+int jumlahData = 0;
+
+// 1. Tambah Data Mahasiswa
+void tambahDataMahasiswa() {
+    cout << "Student ID      : ";
+    cin >> students[jumlahData][0];
+
+    cout << "Gender (L/P)    : ";
+    cin >> students[jumlahData][1];
+
+    cout << "Age             : ";
+    cin >> students[jumlahData][2];
+
+    cout << "Study Time      : ";
+    cin >> students[jumlahData][3];
+
+    cout << "Attendance (%)  : ";
+    cin >> students[jumlahData][4];
+
+    cout << "Final Score     : ";
+    cin >> students[jumlahData][5];
+
+    int nilai = stoi(students[jumlahData][5]);
+    if (nilai >= 75)
+        students[jumlahData][6] = "Lulus";
+    else
+        students[jumlahData][6] = "Tidak Lulus";
+
+    jumlahData++;
+    cout << "Data mahasiswa berhasil ditambahkan\n";
+}
+
+// 2. Cari Mahasiswa
+void cariMahasiswa() {
+    string id;
+    cout << "Masukkan Student ID: ";
+    cin >> id;
+
+    for (int i = 0; i < jumlahData; i++) {
+        if (students[i][0] == id) {
+            cout << "\nDATA MAHASISWA\n";
+            cout << "ID        : " << students[i][0] << endl;
+            cout << "Gender    : " << students[i][1] << endl;
+            cout << "Age       : " << students[i][2] << endl;
+            cout << "StudyTime : " << students[i][3] << endl;
+            cout << "Attendance: " << students[i][4] << endl;
+            cout << "Score     : " << students[i][5] << endl;
+            cout << "Status    : " << students[i][6] << endl;
+            return;
+        }
+    }
+    cout << "Mahasiswa tidak ditemukan\n";
+}
+
+// 3. Tampilkan Mahasiswa Lulus
+void tampilkanMahasiswaLulus() {
+    cout << "\nMAHASISWA LULUS\n";
+    for (int i = 0; i < jumlahData; i++) {
+        if (students[i][6] == "Lulus") {
+            cout << students[i][0] << " | "
+                 << students[i][1] << " | "
+                 << students[i][2] << " | "
+                 << students[i][5] << endl;
+        }
+    }
+}
+
+// 4. Hitung Rata-rata Nilai
+void hitungRataNilai() {
+    if (jumlahData == 0) {
+        cout << "Belum ada data mahasiswa\n";
+        return;
+    }
+
+    float total = 0;
+    for (int i = 0; i < jumlahData; i++) {
+        total += stoi(students[i][5]);
+    }
+
+    cout << "Rata-rata Final Score: "
+         << total / jumlahData << endl;
+}
+
+// 5. Tampilkan Semua Mahasiswa
+void tampilkanSemuaMahasiswa() {
+    cout << "\nSELURUH DATA MAHASISWA\n";
+    for (int i = 0; i < jumlahData; i++) {
+        cout << students[i][0] << " | "
+             << students[i][1] << " | "
+             << students[i][2] << " | "
+             << students[i][3] << " | "
+             << students[i][4] << " | "
+             << students[i][5] << " | "
+             << students[i][6] << endl;
+    }
+}
+
+// Program Utama
+int main() {
+    int pilihan;
+
+    do {
+        cout << "\nMENU STUDENT PERFORMANCE\n";
+        cout << "1. Tambah Data Mahasiswa\n";
+        cout << "2. Cari Mahasiswa\n";
+        cout << "3. Tampilkan Mahasiswa Lulus\n";
+        cout << "4. Hitung Rata-rata Nilai\n";
+        cout << "5. Tampilkan Semua Mahasiswa\n";
+        cout << "0. Keluar\n";
+        cout << "Pilih Menu: ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case 1:
+                tambahDataMahasiswa();
+                break;
+            case 2:
+                cariMahasiswa();
+                break;
+            case 3:
+                tampilkanMahasiswaLulus();
+                break;
+            case 4:
+                hitungRataNilai();
+                break;
+            case 5:
+                tampilkanSemuaMahasiswa();
+                break;
+            case 0:
+                cout << "Program selesai\n";
+                break;
+            default:
+                cout << "Pilihan tidak valid\n";
+        }
+    } while (pilihan != 0);
+
+    return 0;
+}
